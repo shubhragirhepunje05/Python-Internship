@@ -1,0 +1,227 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMhny2lTQMDG0mDJF87eJRK",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/shubhragirhepunje05/Python-Internship/blob/main/WEEK%202\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_X15SDyLDqTq",
+        "outputId": "1970c9d9-d531-48e2-d654-884163e98c46"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a number: 6\n",
+            "Multiplication Table of 6\n",
+            "6 x 1 = 6\n",
+            "6 x 2 = 12\n",
+            "6 x 3 = 18\n",
+            "6 x 4 = 24\n",
+            "6 x 5 = 30\n",
+            "6 x 6 = 36\n",
+            "6 x 7 = 42\n",
+            "6 x 8 = 48\n",
+            "6 x 9 = 54\n",
+            "6 x 10 = 60\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "\n",
+        "num = int(input(\"Enter a number: \"))\n",
+        "\n",
+        "print(\"Multiplication Table of\", num)\n",
+        "\n",
+        "for i in range(1, 11):\n",
+        "    print(num, \"x\", i, \"=\", num * i)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "names = []\n",
+        "marks = []\n",
+        "\n",
+        "for i in range(10):\n",
+        "    name = input(\"Enter student name: \")\n",
+        "    mark = float(input(\"Enter student marks: \"))\n",
+        "\n",
+        "    names.append(name)\n",
+        "    marks.append(mark)\n",
+        "\n",
+        "topper_index = marks.index(max(marks))\n",
+        "lowest_index = marks.index(min(marks))\n",
+        "\n",
+        "average = sum(marks) / len(marks)\n",
+        "\n",
+        "above_average = 0\n",
+        "\n",
+        "for mark in marks:\n",
+        "    if mark > average:\n",
+        "        above_average += 1\n",
+        "\n",
+        "print(\"\\nTopper:\", names[topper_index])\n",
+        "print(\"Highest Marks:\", marks[topper_index])\n",
+        "\n",
+        "print(\"Lowest Scorer:\", names[lowest_index])\n",
+        "print(\"Lowest Marks:\", marks[lowest_index])\n",
+        "\n",
+        "print(\"Class Average:\", average)\n",
+        "print(\"Students Above Average:\", above_average)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x0khGs_UFQC9",
+        "outputId": "4188b0ff-f779-4f8d-b286-abe09e239a17"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter student name: riya\n",
+            "Enter student marks: 89\n",
+            "Enter student name: neha\n",
+            "Enter student marks: 78\n",
+            "Enter student name: rahul\n",
+            "Enter student marks: 96\n",
+            "Enter student name: madhuri\n",
+            "Enter student marks: 74\n",
+            "Enter student name: raj\n",
+            "Enter student marks: 85\n",
+            "Enter student name: rohan\n",
+            "Enter student marks: 56\n",
+            "Enter student name: ajay\n",
+            "Enter student marks: 76\n",
+            "Enter student name: mehek\n",
+            "Enter student marks: 71\n",
+            "Enter student name: parv\n",
+            "Enter student marks: 61\n",
+            "Enter student name: siya\n",
+            "Enter student marks: 50\n",
+            "\n",
+            "Topper: rahul\n",
+            "Highest Marks: 96.0\n",
+            "Lowest Scorer: siya\n",
+            "Lowest Marks: 50.0\n",
+            "Class Average: 73.6\n",
+            "Students Above Average: 6\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import random\n",
+        "\n",
+        "secret_number = random.randint(1, 100)\n",
+        "attempts = 0\n",
+        "\n",
+        "print(\"Welcome to Guess the Number Game!!!!\")\n",
+        "print(\"Guess a number between 1 and 100\")\n",
+        "\n",
+        "while True:\n",
+        "    guess = int(input(\"Enter your guess: \"))\n",
+        "    attempts += 1\n",
+        "\n",
+        "    if guess > secret_number:\n",
+        "        print(\"Too High! Try Again.\")\n",
+        "\n",
+        "    elif guess < secret_number:\n",
+        "        print(\"Too Low! Try Again.\")\n",
+        "\n",
+        "    else:\n",
+        "        print(\"Congratulations! You guessed correctly.\")\n",
+        "        print(\"Total Attempts:\", attempts)\n",
+        "        break"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "FEevWrkCF_GY",
+        "outputId": "8973d7de-7738-42fa-f862-b5f8efc0d6ff"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Welcome to Guess the Number Game!!!!\n",
+            "Guess a number between 1 and 100\n",
+            "Enter your guess: 86\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 50\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 74\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 93\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 99\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 65\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 55\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 12\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 99\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 85\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 80\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 79\n",
+            "Too High! Try Again.\n",
+            "Enter your guess: 75\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 76\n",
+            "Too Low! Try Again.\n",
+            "Enter your guess: 77\n",
+            "Congratulations! You guessed correctly.\n",
+            "Total Attempts: 15\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
