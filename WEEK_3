@@ -1,0 +1,235 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOCPcE/4K9OmaP94s8UrieH",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/shubhragirhepunje05/Python-Internship/blob/main/WEEK_3\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "phone_book = {}\n",
+        "\n",
+        "def add_contact():\n",
+        "    name = input(\"Enter contact name: \").strip()\n",
+        "    number = input(\"Enter phone number: \").strip()\n",
+        "\n",
+        "    if name:\n",
+        "        phone_book[name] = number\n",
+        "        print(\"Contact added successfully!\")\n",
+        "\n",
+        "def search_contact():\n",
+        "    name = input(\"Enter name to search: \").strip()\n",
+        "\n",
+        "    if name in phone_book:\n",
+        "        print(\"Name:\", name)\n",
+        "        print(\"Phone Number:\", phone_book[name])\n",
+        "    else:\n",
+        "        print(\"Contact not found!\")\n",
+        "\n",
+        "def update_contact():\n",
+        "    name = input(\"Enter name to update: \").strip()\n",
+        "\n",
+        "    if name in phone_book:\n",
+        "        number = input(\"Enter new phone number: \").strip()\n",
+        "        phone_book[name] = number\n",
+        "        print(\"Contact updated successfully!\")\n",
+        "    else:\n",
+        "        print(\"Contact not found!\")\n",
+        "\n",
+        "def delete_contact():\n",
+        "    name = input(\"Enter name to delete: \").strip()\n",
+        "\n",
+        "    if name in phone_book:\n",
+        "        del phone_book[name]\n",
+        "        print(\"Contact deleted successfully!\")\n",
+        "    else:\n",
+        "        print(\"Contact not found!\")\n",
+        "\n",
+        "while True:\n",
+        "    print(\"\\n===== PHONE BOOK =====\")\n",
+        "    print(\"1. Add Contact\")\n",
+        "    print(\"2. Search Contact\")\n",
+        "    print(\"3. Update Contact\")\n",
+        "    print(\"4. Delete Contact\")\n",
+        "    print(\"5. Exit\")\n",
+        "\n",
+        "    choice = input(\"Enter your choice: \")\n",
+        "\n",
+        "    if choice == \"1\":\n",
+        "        add_contact()\n",
+        "    elif choice == \"2\":\n",
+        "        search_contact()\n",
+        "    elif choice == \"3\":\n",
+        "        update_contact()\n",
+        "    elif choice == \"4\":\n",
+        "        delete_contact()\n",
+        "    elif choice == \"5\":\n",
+        "        print(\"Thank you for using Phone Book!\")\n",
+        "        break\n",
+        "    else:\n",
+        "        print(\"Invalid choice! Please try again.\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "LpZ7GurEWgzd",
+        "outputId": "2af68c4f-6b5a-44d7-9ff8-cc1279eb4c82"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "===== PHONE BOOK =====\n",
+            "1. Add Contact\n",
+            "2. Search Contact\n",
+            "3. Update Contact\n",
+            "4. Delete Contact\n",
+            "5. Exit\n",
+            "Enter your choice: 1\n",
+            "Enter contact name: neha\n",
+            "Enter phone number: 9874561237\n",
+            "Contact added successfully!\n",
+            "\n",
+            "===== PHONE BOOK =====\n",
+            "1. Add Contact\n",
+            "2. Search Contact\n",
+            "3. Update Contact\n",
+            "4. Delete Contact\n",
+            "5. Exit\n",
+            "Enter your choice: 2\n",
+            "Enter name to search: neha\n",
+            "Name: neha\n",
+            "Phone Number: 9874561237\n",
+            "\n",
+            "===== PHONE BOOK =====\n",
+            "1. Add Contact\n",
+            "2. Search Contact\n",
+            "3. Update Contact\n",
+            "4. Delete Contact\n",
+            "5. Exit\n",
+            "Enter your choice: 3\n",
+            "Enter name to update: neha\n",
+            "Enter new phone number: 8889997456\n",
+            "Contact updated successfully!\n",
+            "\n",
+            "===== PHONE BOOK =====\n",
+            "1. Add Contact\n",
+            "2. Search Contact\n",
+            "3. Update Contact\n",
+            "4. Delete Contact\n",
+            "5. Exit\n",
+            "Enter your choice: 4\n",
+            "Enter name to delete: neha\n",
+            "Contact deleted successfully!\n",
+            "\n",
+            "===== PHONE BOOK =====\n",
+            "1. Add Contact\n",
+            "2. Search Contact\n",
+            "3. Update Contact\n",
+            "4. Delete Contact\n",
+            "5. Exit\n",
+            "Enter your choice: 5\n",
+            "Thank you for using Phone Book!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import re\n",
+        "\n",
+        "def analyse_sentence(sentence):\n",
+        "\n",
+        "    words = re.findall(r\"\\b[\\w']+\\b\", sentence.lower())\n",
+        "\n",
+        "    total_words = len(words)\n",
+        "\n",
+        "    if words:\n",
+        "        longest_word = max(words, key=len)\n",
+        "    else:\n",
+        "        longest_word = \"None\"\n",
+        "\n",
+        "    word_count = {}\n",
+        "\n",
+        "    for word in words:\n",
+        "        if word in word_count:\n",
+        "            word_count[word] += 1\n",
+        "        else:\n",
+        "            word_count[word] = 1\n",
+        "\n",
+        "    return total_words, longest_word, word_count\n",
+        "\n",
+        "sentence = input(\"Enter a sentence: \")\n",
+        "\n",
+        "total, longest, frequency = analyse_sentence(sentence)\n",
+        "\n",
+        "print(\"\\n===== SENTENCE ANALYSIS =====\")\n",
+        "print(\"Total number of words:\", total)\n",
+        "print(\"Longest word:\", longest)\n",
+        "print(\"Word frequency:\")\n",
+        "\n",
+        "for word, count in frequency.items():\n",
+        "    print(word, \":\", count)\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "qOwkqvVUXzn3",
+        "outputId": "6bf1f5c7-6e32-4698-8752-b820ab6482cc"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a sentence: Python and C both are the different language\n",
+            "\n",
+            "===== SENTENCE ANALYSIS =====\n",
+            "Total number of words: 8\n",
+            "Longest word: different\n",
+            "Word frequency:\n",
+            "python : 1\n",
+            "and : 1\n",
+            "c : 1\n",
+            "both : 1\n",
+            "are : 1\n",
+            "the : 1\n",
+            "different : 1\n",
+            "language : 1\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
