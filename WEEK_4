@@ -1,0 +1,544 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOAeM4nG0SYxfsLWjDO/sWG",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/shubhragirhepunje05/Python-Internship/blob/main/WEEK_4\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wgsn2GHsBeLQ",
+        "outputId": "b615f207-e433-4fa3-f9a1-cfee08be6590"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "================================\n",
+            "       EXPENSE TRACKER\n",
+            "================================\n",
+            "1. Add Expense\n",
+            "2. View All Expenses\n",
+            "3. Category-wise Total\n",
+            "4. Monthly Summary\n",
+            "5. Save Expenses\n",
+            "================================\n"
+          ]
+        }
+      ],
+      "source": [
+        "import csv\n",
+        "import os\n",
+        "from datetime import datetime\n",
+        "from collections import defaultdict\n",
+        "\n",
+        "expenses = []\n",
+        "\n",
+        "print(\"================================\")\n",
+        "print(\"       EXPENSE TRACKER\")\n",
+        "print(\"================================\")\n",
+        "print(\"1. Add Expense\")\n",
+        "print(\"2. View All Expenses\")\n",
+        "print(\"3. Category-wise Total\")\n",
+        "print(\"4. Monthly Summary\")\n",
+        "print(\"5. Save Expenses\")\n",
+        "print(\"================================\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def add_expense():\n",
+        "    date = input(\"Enter date (YYYY-MM-DD): \")\n",
+        "    category = input(\"Enter expense category: \")\n",
+        "\n",
+        "    try:\n",
+        "        amount = float(input(\"Enter amount: \"))\n",
+        "\n",
+        "\n",
+        "        expense = {\n",
+        "            \"date\": date,\n",
+        "            \"category\": category,\n",
+        "            \"amount\": amount\n",
+        "        }\n",
+        "\n",
+        "        expenses.append(expense)\n",
+        "        print(\"Expense added successfully!\")\n",
+        "\n",
+        "    except ValueError:\n",
+        "        print(\"Please enter a valid amount.\")"
+      ],
+      "metadata": {
+        "id": "dA3DDmSVBpnS"
+      },
+      "execution_count": 6,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "add_expense()\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Q_C62wX6Cit0",
+        "outputId": "1adf1711-bec5-479c-a1ad-529033671eb5"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter date (YYYY-MM-DD): 05/12/2026\n",
+            "Enter expense category: food\n",
+            "Enter amount: 250\n",
+            "Expense added successfully!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def view_expenses():\n",
+        "    if not expenses:\n",
+        "        print(\"No expenses found.\")\n",
+        "    else:\n",
+        "        print(\"\\n----- All Expenses -----\")\n",
+        "\n",
+        "        for expense in expenses:\n",
+        "            print(\"Date:\", expense[\"date\"])\n",
+        "            print(\"Category:\", expense[\"category\"])\n",
+        "            print(\"Amount: ₹\", expense[\"amount\"])\n",
+        "            print(\"------------------------\")\n",
+        "\n",
+        "view_expenses()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "b9BGygNYCAMb",
+        "outputId": "b106ca21-ea9b-48d9-e10a-7b0b34eab71f"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "----- All Expenses -----\n",
+            "Date: 05/12/2026\n",
+            "Category: food\n",
+            "Amount: ₹ 250.0\n",
+            "------------------------\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def category_total():\n",
+        "    totals = {}\n",
+        "\n",
+        "    for expense in expenses:\n",
+        "        category = expense[\"category\"]\n",
+        "        amount = expense[\"amount\"]\n",
+        "\n",
+        "        if category in totals:\n",
+        "            totals[category] += amount\n",
+        "        else:\n",
+        "            totals[category] = amount\n",
+        "\n",
+        "    print(\"\\n----- Category-wise Total -----\")\n",
+        "\n",
+        "    for category, total in totals.items():\n",
+        "        print(category, \": ₹\", total)\n",
+        "\n",
+        "category_total()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "mF_ONYquC7Ba",
+        "outputId": "3942c919-51a2-4663-b037-9fa55f943b98"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "----- Category-wise Total -----\n",
+            "food : ₹ 250.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def save_expenses():\n",
+        "    with open(\"expenses.csv\", \"w\", newline=\"\") as file:\n",
+        "        fieldnames = [\"date\", \"category\", \"amount\"]\n",
+        "        writer = csv.DictWriter(file, fieldnames=fieldnames)\n",
+        "\n",
+        "        writer.writeheader()\n",
+        "        writer.writerows(expenses)\n",
+        "\n",
+        "    print(\"Expenses saved successfully in CSV file!\")\n",
+        "\n",
+        "save_expenses()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bVWlI2lQDCpo",
+        "outputId": "c4f05553-b55f-4b44-c5cc-2083393f35b7"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Expenses saved successfully in CSV file!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def monthly_summary():\n",
+        "    if not expenses:\n",
+        "        print(\"No expenses available.\")\n",
+        "        return\n",
+        "\n",
+        "    total_spent = sum(e[\"amount\"] for e in expenses)\n",
+        "\n",
+        "    category_totals = {}\n",
+        "\n",
+        "    for e in expenses:\n",
+        "        category = e[\"category\"]\n",
+        "        category_totals[category] = category_totals.get(category, 0) + e[\"amount\"]\n",
+        "\n",
+        "    highest_category = max(category_totals, key=category_totals.get)\n",
+        "\n",
+        "    unique_days = len(set(e[\"date\"] for e in expenses))\n",
+        "    average_expense = total_spent / unique_days\n",
+        "\n",
+        "    print(\"\\n----- Monthly Expense Summary -----\")\n",
+        "    print(\"Total Spent: ₹\", total_spent)\n",
+        "    print(\"Highest Spending Category:\", highest_category)\n",
+        "    print(\"Average Expense Per Day: ₹\", round(average_expense, 2))\n",
+        "\n",
+        "monthly_summary()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "vXehqkEADKFb",
+        "outputId": "435ef698-7144-458a-e93b-587e2efbf439"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "----- Monthly Expense Summary -----\n",
+            "Total Spent: ₹ 250.0\n",
+            "Highest Spending Category: food\n",
+            "Average Expense Per Day: ₹ 250.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sample_expenses = [\n",
+        "    {\"date\": \"2026-12-01\", \"category\": \"Food\", \"amount\": 150},\n",
+        "    {\"date\": \"2026-12-01\", \"category\": \"Travel\", \"amount\": 80},\n",
+        "    {\"date\": \"2026-12-02\", \"category\": \"Shopping\", \"amount\": 500},\n",
+        "    {\"date\": \"2026-12-02\", \"category\": \"Food\", \"amount\": 200},\n",
+        "    {\"date\": \"2026-12-03\", \"category\": \"Travel\", \"amount\": 100},\n",
+        "    {\"date\": \"2026-12-03\", \"category\": \"Education\", \"amount\": 300},\n",
+        "    {\"date\": \"2026-12-04\", \"category\": \"Food\", \"amount\": 120},\n",
+        "    {\"date\": \"2026-12-04\", \"category\": \"Shopping\", \"amount\": 250},\n",
+        "    {\"date\": \"2026-12-05\", \"category\": \"Travel\", \"amount\": 60},\n",
+        "    {\"date\": \"2026-12-05\", \"category\": \"Food\", \"amount\": 180},\n",
+        "    {\"date\": \"2026-12-06\", \"category\": \"Education\", \"amount\": 400},\n",
+        "    {\"date\": \"2026-12-06\", \"category\": \"Shopping\", \"amount\": 350},\n",
+        "    {\"date\": \"2026-12-07\", \"category\": \"Food\", \"amount\": 100},\n",
+        "    {\"date\": \"2026-12-07\", \"category\": \"Travel\", \"amount\": 90},\n",
+        "    {\"date\": \"2026-12-08\", \"category\": \"Education\", \"amount\": 200}\n",
+        "]\n",
+        "\n",
+        "expenses.extend(sample_expenses)\n",
+        "\n",
+        "print(\"15 sample expenses added successfully!\")\n",
+        "print(\"Total number of expenses:\", len(expenses))\n",
+        "save_expenses()\n",
+        "\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "u2lWK-PTDXdC",
+        "outputId": "7ab907bd-1349-4e23-c38f-7fdec220b8af"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "15 sample expenses added successfully!\n",
+            "Total number of expenses: 16\n",
+            "Expenses saved successfully in CSV file!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(\"========== EXPENSE TRACKER REPORT ==========\")\n",
+        "\n",
+        "view_expenses()\n",
+        "\n",
+        "print(\"\\nTotal Number of Expenses:\", len(expenses))\n",
+        "\n",
+        "print(\"\\n========== CATEGORY TOTAL ==========\")\n",
+        "category_total()\n",
+        "\n",
+        "print(\"\\n========== MONTHLY SUMMARY ==========\")\n",
+        "monthly_summary()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wn72027KDemt",
+        "outputId": "ebde0447-942f-408f-fc78-752a384fc334"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "========== EXPENSE TRACKER REPORT ==========\n",
+            "\n",
+            "----- All Expenses -----\n",
+            "Date: 05/12/2026\n",
+            "Category: food\n",
+            "Amount: ₹ 250.0\n",
+            "------------------------\n",
+            "Date: 2026-12-01\n",
+            "Category: Food\n",
+            "Amount: ₹ 150\n",
+            "------------------------\n",
+            "Date: 2026-12-01\n",
+            "Category: Travel\n",
+            "Amount: ₹ 80\n",
+            "------------------------\n",
+            "Date: 2026-12-02\n",
+            "Category: Shopping\n",
+            "Amount: ₹ 500\n",
+            "------------------------\n",
+            "Date: 2026-12-02\n",
+            "Category: Food\n",
+            "Amount: ₹ 200\n",
+            "------------------------\n",
+            "Date: 2026-12-03\n",
+            "Category: Travel\n",
+            "Amount: ₹ 100\n",
+            "------------------------\n",
+            "Date: 2026-12-03\n",
+            "Category: Education\n",
+            "Amount: ₹ 300\n",
+            "------------------------\n",
+            "Date: 2026-12-04\n",
+            "Category: Food\n",
+            "Amount: ₹ 120\n",
+            "------------------------\n",
+            "Date: 2026-12-04\n",
+            "Category: Shopping\n",
+            "Amount: ₹ 250\n",
+            "------------------------\n",
+            "Date: 2026-12-05\n",
+            "Category: Travel\n",
+            "Amount: ₹ 60\n",
+            "------------------------\n",
+            "Date: 2026-12-05\n",
+            "Category: Food\n",
+            "Amount: ₹ 180\n",
+            "------------------------\n",
+            "Date: 2026-12-06\n",
+            "Category: Education\n",
+            "Amount: ₹ 400\n",
+            "------------------------\n",
+            "Date: 2026-12-06\n",
+            "Category: Shopping\n",
+            "Amount: ₹ 350\n",
+            "------------------------\n",
+            "Date: 2026-12-07\n",
+            "Category: Food\n",
+            "Amount: ₹ 100\n",
+            "------------------------\n",
+            "Date: 2026-12-07\n",
+            "Category: Travel\n",
+            "Amount: ₹ 90\n",
+            "------------------------\n",
+            "Date: 2026-12-08\n",
+            "Category: Education\n",
+            "Amount: ₹ 200\n",
+            "------------------------\n",
+            "\n",
+            "Total Number of Expenses: 16\n",
+            "\n",
+            "========== CATEGORY TOTAL ==========\n",
+            "\n",
+            "----- Category-wise Total -----\n",
+            "food : ₹ 250.0\n",
+            "Food : ₹ 750\n",
+            "Travel : ₹ 330\n",
+            "Shopping : ₹ 1100\n",
+            "Education : ₹ 900\n",
+            "\n",
+            "========== MONTHLY SUMMARY ==========\n",
+            "\n",
+            "----- Monthly Expense Summary -----\n",
+            "Total Spent: ₹ 3330.0\n",
+            "Highest Spending Category: Shopping\n",
+            "Average Expense Per Day: ₹ 370.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import files\n",
+        "\n",
+        "files.download(\"expenses.csv\")"
+      ],
+      "metadata": {
+        "id": "5SRQ04UnDnQg",
+        "outputId": "a8f7ad9f-767a-437f-9a92-5a676be7917e",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 17
+        }
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "\n",
+              "    async function download(id, filename, size) {\n",
+              "      if (!google.colab.kernel.accessAllowed) {\n",
+              "        return;\n",
+              "      }\n",
+              "      const div = document.createElement('div');\n",
+              "      const label = document.createElement('label');\n",
+              "      label.textContent = `Downloading \"${filename}\": `;\n",
+              "      div.appendChild(label);\n",
+              "      const progress = document.createElement('progress');\n",
+              "      progress.max = size;\n",
+              "      div.appendChild(progress);\n",
+              "      document.body.appendChild(div);\n",
+              "\n",
+              "      const buffers = [];\n",
+              "      let downloaded = 0;\n",
+              "\n",
+              "      const channel = await google.colab.kernel.comms.open(id);\n",
+              "      // Send a message to notify the kernel that we're ready.\n",
+              "      channel.send({})\n",
+              "\n",
+              "      for await (const message of channel.messages) {\n",
+              "        // Send a message to notify the kernel that we're ready.\n",
+              "        channel.send({})\n",
+              "        if (message.buffers) {\n",
+              "          for (const buffer of message.buffers) {\n",
+              "            buffers.push(buffer);\n",
+              "            downloaded += buffer.byteLength;\n",
+              "            progress.value = downloaded;\n",
+              "          }\n",
+              "        }\n",
+              "      }\n",
+              "      const blob = new Blob(buffers, {type: 'application/binary'});\n",
+              "      const a = document.createElement('a');\n",
+              "      a.href = window.URL.createObjectURL(blob);\n",
+              "      a.download = filename;\n",
+              "      div.appendChild(a);\n",
+              "      a.click();\n",
+              "      div.remove();\n",
+              "    }\n",
+              "  "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.Javascript object>"
+            ],
+            "application/javascript": [
+              "download(\"download_d08ae00a-49ea-439d-aa21-7f9cd02ae9ae\", \"expenses.csv\", 392)"
+            ]
+          },
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}
